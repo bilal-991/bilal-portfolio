@@ -29,6 +29,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const [val, setVal] = useState("");
   const [lines, setLines] = useState<Line[]>([{ k: "out", t: "console ready. ask me anything about Bilal, or type help." }]);
   const [busy, setBusy] = useState(false);
+  const [menu, setMenu] = useState(false);
   const abort = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -41,7 +42,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     };
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setOpen((o) => !o); }
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") { setOpen(false); setMenu(false); }
     };
     window.addEventListener("pointermove", move);
     window.addEventListener("keydown", key);
@@ -57,6 +58,10 @@ export default function Shell({ children }: { children: ReactNode }) {
     return () => io.disconnect();
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = menu ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menu]);
   useEffect(() => { if (open) setTimeout(() => inputRef.current?.focus(), 30); }, [open]);
   useEffect(() => { bodyRef.current?.scrollTo({ top: 1e6, behavior: "smooth" }); }, [lines]);
   useEffect(() => () => abort.current?.abort(), []);
@@ -117,6 +122,27 @@ export default function Shell({ children }: { children: ReactNode }) {
         <button className="kbtn" onClick={() => setOpen(true)}>
           <span>console</span><kbd>⌘K</kbd>
         </button>
+        <div className="uptime"><span className="pulse" /> 200 OK · available</div>
+      </aside>
+
+      <header className="mbar">
+        <a href="#top" className="brand" onClick={() => setMenu(false)}><span className="dot" />bilal<span className="dim">.dev</span></a>
+        <button className={`burger ${menu ? "x" : ""}`} onClick={() => setMenu((m) => !m)} aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} aria-controls="mnav">
+          <i /><i /><i />
+        </button>
+      </header>
+      <div className={`mscrim ${menu ? "open" : ""}`} onClick={() => setMenu(false)} aria-hidden />
+      <aside id="mnav" className={`mdrawer ${menu ? "open" : ""}`} aria-hidden={!menu}>
+        <nav>
+          {routes.map((r, i) => (
+            <a key={r.id} href={`#${r.id}`} className={active === r.id ? "on" : ""} onClick={() => setMenu(false)} style={{ transitionDelay: menu ? `${80 + i * 35}ms` : "0ms" }}>
+              <i className={r.m === "POST" ? "post" : ""}>{r.m}</i>
+              <span>{r.p}</span>
+            </a>
+          ))}
+        </nav>
+        <a className="btn solid mcv" href="/Muhammad_Bilal_CV.pdf" download="Muhammad_Bilal_CV.pdf">Download CV ↓</a>
+        <button className="kbtn" onClick={() => { setMenu(false); setOpen(true); }}><span>console</span><kbd>&gt;_</kbd></button>
         <div className="uptime"><span className="pulse" /> 200 OK · available</div>
       </aside>
 
