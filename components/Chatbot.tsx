@@ -6,9 +6,9 @@ type Msg = { role: "user" | "assistant"; content: string };
 
 const hello: Msg = {
   role: "assistant",
-  content: "Hi, I'm Bilal's assistant. Ask me about his projects, skills, experience, or how to hire him.",
+  content: "Hi, I'm Bilal's assistant. Tell me what you need help with, or ask about his projects and how to work with him.",
 };
-const suggestions = ["What has Bilal built?", "What's his tech stack?", "Does he build AI agents?", "How can I hire him?"];
+const suggestions = ["What can Bilal build for me?", "Can he automate customer replies?", "Show me real projects", "How do I get started?"];
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -78,7 +78,7 @@ export default function Chatbot() {
           <span className="cb-av">B</span>
           <div>
             <b>Bilal's assistant</b>
-            <small><i /> online · knows everything about Bilal</small>
+            <small><i /> online · replies instantly</small>
           </div>
           <button onClick={() => setOpen(false)} aria-label="Close chat">esc</button>
         </div>

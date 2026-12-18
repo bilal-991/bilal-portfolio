@@ -1,4 +1,4 @@
-const LINK = /(\/Muhammad_Bilal_CV\.pdf|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+\d[\d ]{8,}\d|(?:[a-z0-9-]+\.)+(?:pk|me|com|org|dev|io)\b(?:\/[^\s,;)]*)?|#(?:work|flows|stack|log|more|contact)\b)/gi;
+const LINK = /(\/Muhammad_Bilal_CV\.pdf|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+\d[\d ]{8,}\d|(?:[a-z0-9-]+\.)+(?:pk|me|com|org|dev|io)\b(?:\/[^\s,;)]*)?|#(?:problems|services|work|process|about|faq|contact)\b)/gi;
 
 export function linkify(text: string, close: () => void) {
   return text.split(LINK).map((part, i) => {
